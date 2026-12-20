@@ -114,24 +114,24 @@ function App() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="No.1 Exchange Online Cr!cket !D - Click to chat on WhatsApp"
+          aria-label="Apnaa Digital Online Cr!cket !D - Click to chat on WhatsApp"
         >
           <div className="promo-content">
             <div className="promo-brand-lockup">
               <img
                 className="promo-logo"
                 src="/no1-logo.png"
-                alt="No.1 Exchange logo"
+                alt="Apnaa Digital logo"
                 decoding="async"
                 fetchPriority="high"
               />
               <div className="promo-brand-stack">
-                <span className="promo-brand-top">NO.1</span>
-                <span className="promo-brand-box">EXCHANGE</span>
+                <span className="promo-brand-top">APNAA</span>
+                <span className="promo-brand-box">DIGITAL</span>
               </div>
             </div>
 
-            <h1 className="promo-headline">NO.1 EXCHANGE</h1>
+            <h1 className="promo-headline">APNAA DIGITAL</h1>
 
             <div className="promo-brush">
               <svg

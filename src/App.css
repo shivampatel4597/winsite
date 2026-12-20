@@ -1,5 +1,6 @@
 #root {
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .svg-defs {
@@ -12,20 +13,23 @@
 
 .page {
   display: flex;
+  width: 100%;
   min-height: 100vh;
-  align-items: flex-start;
+  min-height: 100dvh;
+  align-items: center;
   justify-content: center;
-  padding: 20px 14px 36px;
+  padding: clamp(14px, 4vw, 24px) clamp(12px, 3.8vw, 18px) clamp(20px, 5vw, 32px);
   background-color: #212121;
 }
 
 .stack {
   display: flex;
   width: 100%;
-  max-width: 430px;
+  max-width: 440px;
   flex-direction: column;
   align-items: stretch;
-  gap: 28px;
+  margin: auto 0;
+  gap: clamp(16px, 4.5vw, 26px);
 }
 
 /* ===== WhatsApp Pill CTA Buttons ===== */
@@ -33,7 +37,7 @@
   position: relative;
   display: flex;
   width: 100%;
-  min-height: 112px;
+  min-height: clamp(78px, 23vw, 112px);
   align-items: center;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
@@ -59,10 +63,10 @@
   position: relative;
   z-index: 2;
   display: block;
-  width: 118px;
-  height: 118px;
+  width: clamp(78px, 23vw, 116px);
+  height: clamp(78px, 23vw, 116px);
   flex: 0 0 auto;
-  margin-left: -4px;
+  margin-left: 0;
 }
 
 .wa-bubble-svg {
@@ -81,32 +85,32 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  min-height: 82px;
-  margin-left: -48px;
-  padding: 12px 26px 12px 68px;
+  min-height: clamp(58px, 17vw, 82px);
+  margin-left: clamp(-46px, -11.5vw, -30px);
+  padding: 10px clamp(18px, 5vw, 26px) 10px clamp(46px, 14.5vw, 68px);
   border-radius: 999px;
   background-color: #000000;
   box-shadow: 0 6px 18px rgb(0 0 0 / 38%);
-  animation: wa-bar-flicker 0.9s steps(1, end) infinite;
+  animation: wa-bar-flicker 0.28s steps(1, end) infinite;
 }
 
 .wa-pill-title {
   color: #ffffff;
-  font-size: clamp(29px, 8.6vw, 38px);
+  font-size: clamp(23px, 7.6vw, 38px);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.02;
-  animation: wa-title-flicker 0.9s steps(1, end) infinite;
+  animation: wa-title-flicker 0.28s steps(1, end) infinite;
 }
 
 .wa-pill-subtitle {
   margin-top: 2px;
   color: #36cc47;
-  font-size: clamp(14.5px, 4.3vw, 18.5px);
+  font-size: clamp(12.5px, 4vw, 18.5px);
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.15;
-  animation: wa-subtitle-flicker 0.9s steps(1, end) infinite;
+  animation: wa-subtitle-flicker 0.28s steps(1, end) infinite;
 }
 
 @keyframes wa-bar-flicker {
@@ -322,11 +326,12 @@
 
 .feature-badge {
   display: flex;
+  min-width: 0;
   min-height: 12.6cqw;
   align-items: center;
   justify-content: center;
   gap: 1.4cqw;
-  padding: 1.4cqw 1.8cqw;
+  padding: 1.4cqw 1.5cqw;
   border: 0.42cqw solid #e7b849;
   border-radius: 2.6cqw;
   background: linear-gradient(180deg, rgb(6 26 58 / 92%) 0%, rgb(2 11 28 / 95%) 100%);
@@ -336,14 +341,14 @@
 }
 
 .feature-icon {
-  width: 6.2cqw;
-  height: 6.2cqw;
+  width: 5.8cqw;
+  height: 5.8cqw;
   flex: 0 0 auto;
 }
 
 .feature-text {
   color: #ffffff;
-  font-size: 3.05cqw;
+  font-size: 2.95cqw;
   font-weight: 700;
   letter-spacing: 0.005em;
   line-height: 1.18;
@@ -351,35 +356,80 @@
   white-space: nowrap;
 }
 
-/* Very small phone refinement */
-@media (max-width: 360px) {
+/* Tablet full-screen backdrop */
+@media (min-width: 768px) {
   .page {
-    padding: 16px 10px 28px;
+    padding: clamp(24px, 3vw, 48px);
+    background:
+      radial-gradient(circle at 65% 50%, rgb(6 32 76 / 45%) 0%, rgb(2 12 30 / 88%) 72%, rgb(1 8 20 / 96%) 100%),
+      url('/banner-bg.jpg') center / cover no-repeat #02122b;
   }
 
   .stack {
-    gap: 22px;
-  }
-
-  .wa-pill {
-    min-height: 98px;
-  }
-
-  .wa-pill-icon {
-    width: 102px;
-    height: 102px;
-  }
-
-  .wa-pill-bar {
-    min-height: 70px;
-    margin-left: -42px;
-    padding: 10px 20px 10px 56px;
+    max-width: 520px;
   }
 }
 
-/* Desktop vertical centering */
-@media (min-height: 780px) {
-  .page {
+/* Desktop full-screen layout */
+@media (min-width: 900px) {
+  .stack {
+    display: grid;
+    max-width: 1320px;
+    grid-template-columns: minmax(320px, 0.85fr) minmax(420px, 1.15fr);
+    grid-template-rows: auto auto;
+    align-content: center;
     align-items: center;
+    column-gap: clamp(28px, 4vw, 64px);
+    row-gap: clamp(20px, 3vh, 36px);
+  }
+
+  .wa-pill {
+    min-height: 112px;
+    max-width: 480px;
+    justify-self: center;
+  }
+
+  .wa-pill:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .wa-pill:nth-of-type(2) {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .wa-pill-icon {
+    width: 116px;
+    height: 116px;
+  }
+
+  .wa-pill-bar {
+    min-height: 82px;
+    margin-left: -48px;
+    padding: 12px 28px 12px 68px;
+  }
+
+  .wa-pill-title {
+    font-size: clamp(28px, 2.6vw, 40px);
+  }
+
+  .wa-pill-subtitle {
+    font-size: clamp(15px, 1.3vw, 19px);
+  }
+
+  .promo-card {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    justify-self: center;
+    width: 100%;
+    max-width: min(78vh, 78dvh, 660px);
+    border: 2px solid rgb(231 184 73 / 45%);
+    border-radius: 12px;
+    box-shadow:
+      0 24px 64px rgb(0 0 0 / 65%),
+      0 0 40px rgb(245 190 55 / 14%);
   }
 }
